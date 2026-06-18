@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy 9th Monthsary 💕</title>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Quicksand', sans-serif;
+    background: #fff0f5;
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  /* Floating hearts background */
+  .hearts-bg {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+
+  .heart-float {
+    position: absolute;
+    bottom: -60px;
+    font-size: 1.5rem;
+    animation: floatUp linear infinite;
+    opacity: 0;
+  }
+
+  @keyframes floatUp {
+    0%   { transform: translateY(0) rotate(-10deg); opacity: 0; }
+    10%  { opacity: 0.7; }
+    90%  { opacity: 0.4; }
+    100% { transform: translateY(-110vh) rotate(10deg); opacity: 0; }
+  }
+
+  /* Main container */
+  .container {
+    position: relative;
+    z-index: 1;
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 40px 24px 60px;
+    text-align: center;
+  }
+
+  /* Header */
+  .badge {
+    display: inline-block;
+    background: #ff6b9d;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 6px 18px;
+    border-radius: 50px;
+    margin-bottom: 20px;
+    animation: pulse 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+  }
+
+  .main-title {
+    font-family: 'Pacifico', cursive;
+    font-size: clamp(2.2rem, 8vw, 3.5rem);
+    color: #d63384;
+    line-height: 1.2;
+    margin-bottom: 8px;
+    text-shadow: 2px 2px 0 #ffc2d4;
+    animation: titleWobble 3s ease-in-out infinite;
+  }
+
+  @keyframes titleWobble {
+    0%, 100% { transform: rotate(-1deg); }
+    50% { transform: rotate(1deg); }
+  }
+
+  .subtitle {
+    font-size: 1.1rem;
+    color: #e75480;
+    font-weight: 600;
+    margin-bottom: 36px;
+  }
+
+  /* Message cards */
+  .messages {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 40px;
+  }
+
+  .msg-card {
+    background: #fff;
+    border: 2px solid #ffc2d4;
+    border-radius: 20px;
+    padding: 18px 22px;
+    text-align: left;
+    position: relative;
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .msg-card.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .msg-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 5px;
+    height: 100%;
+    background: linear-gradient(180deg, #ff6b9d, #ffb3c6);
+    border-radius: 20px 0 0 20px;
+  }
+
+  .msg-icon {
+    font-size: 1.4rem;
+    margin-bottom: 6px;
+    display: block;
+  }
+
+  .msg-text {
+    font-size: 1rem;
+    color: #5a2d3a;
+    line-height: 1.6;
+    font-weight: 500;
+  }
+
+  /* Divider */
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 36px 0;
+    color: #ffb3c6;
+    font-size: 1.4rem;
+  }
+  .divider::before, .divider::after {
+    content: '';
+    flex: 1;
+    height: 1.5px;
+    background: #ffc2d4;
+    border-radius: 2px;
+  }
+
+  /* Question section */
+  .question-wrap {
+    background: #fff;
+    border: 2px solid #ffc2d4;
+    border-radius: 24px;
+    padding: 32px 28px 36px;
+    box-shadow: 0 8px 32px rgba(255, 107, 157, 0.12);
+  }
+
+  .question-emoji {
+    font-size: 3rem;
+    display: block;
+    margin-bottom: 12px;
+    animation: bounce 1.5s ease-in-out infinite;
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+
+  .question-text {
+    font-family: 'Pacifico', cursive;
+    font-size: clamp(1.2rem, 4vw, 1.6rem);
+    color: #d63384;
+    margin-bottom: 28px;
+    line-height: 1.4;
+  }
+
+  /* Buttons */
+  .buttons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    min-height: 80px;
+  }
+
+  .btn {
+    border: none;
+    border-radius: 50px;
+    font-family: 'Quicksand', sans-serif;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+  }
+
+  .btn:active {
+    transform: scale(0.95) !important;
+  }
+
+  .btn-yes {
+    background: linear-gradient(135deg, #ff6b9d, #ff4d7d);
+    color: #fff;
+    font-size: 1.1rem;
+    padding: 14px 32px;
+    box-shadow: 0 6px 20px rgba(255, 77, 125, 0.35);
+    transition: transform 0.4s ease, font-size 0.4s ease, padding 0.4s ease, box-shadow 0.3s ease;
+  }
+
+  .btn-yes:hover {
+    transform: scale(1.06);
+    box-shadow: 0 8px 28px rgba(255, 77, 125, 0.45);
+  }
+
+  .btn-no {
+    background: #f0f0f0;
+    color: #888;
+    font-size: 1rem;
+    padding: 12px 28px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+    transition: transform 0.2s ease;
+  }
+
+  .btn-no:hover {
+    transform: scale(1.03);
+  }
+
+  /* Success screen */
+  .success-screen {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    padding: 20px;
+  }
+
+  .success-screen.show {
+    display: flex;
+  }
+
+  .confetti-emoji {
+    font-size: 3.5rem;
+    animation: spin 1s ease-out;
+  }
+
+  @keyframes spin {
+    0%   { transform: rotate(-20deg) scale(0.5); opacity: 0; }
+    100% { transform: rotate(0deg) scale(1); opacity: 1; }
+  }
+
+  .success-title {
+    font-family: 'Pacifico', cursive;
+    font-size: clamp(1.6rem, 6vw, 2.4rem);
+    color: #d63384;
+    text-shadow: 2px 2px 0 #ffc2d4;
+    animation: titleWobble 3s ease-in-out infinite;
+  }
+
+  .success-msg {
+    font-size: 1.1rem;
+    color: #5a2d3a;
+    font-weight: 500;
+    line-height: 1.7;
+    max-width: 380px;
+  }
+
+  .big-heart {
+    font-size: 4rem;
+    animation: heartbeat 1s ease-in-out infinite;
+  }
+
+  @keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    25% { transform: scale(1.15); }
+    50% { transform: scale(1); }
+    75% { transform: scale(1.1); }
+  }
+
+  /* Sparkle decoration */
+  .sparkles {
+    position: fixed;
+    pointer-events: none;
+    z-index: 99;
+  }
+
+  .sparkle {
+    position: fixed;
+    pointer-events: none;
+    font-size: 1.2rem;
+    animation: sparkleAnim 1s ease-out forwards;
+    z-index: 99;
+  }
+
+  @keyframes sparkleAnim {
+    0%   { opacity: 1; transform: translate(0,0) scale(1); }
+    100% { opacity: 0; transform: translate(var(--tx), var(--ty)) scale(0.3); }
+  }
+
+  /* Footer */
+  .footer-note {
+    margin-top: 48px;
+    font-size: 0.85rem;
+    color: #c488a0;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+  }
+</style>
+</head>
+<body>
+
+<!-- Floating hearts background -->
+<div class="hearts-bg" id="heartsBg"></div>
+
+<!-- Main content -->
+<div class="container">
+
+  <div class="badge">✨ 9 Months ✨</div>
+  <h1 class="main-title">Happy 9th Monthsary!</h1>
+  <p class="subtitle">9 beautiful months with you, Francine 💕</p>
+
+  <!-- Message cards -->
+  <div class="messages" id="messages">
+    <div class="msg-card">
+      <span class="msg-icon">🌐</span>
+      <p class="msg-text">September 19, 2025 — the day the internet did something truly magical and brought you into my life, Francine. Who knew that a screen and a Wi-Fi connection could start something so beautifully real? 💕</p>
+    </div>
+    <div class="msg-card">
+      <span class="msg-icon">🌙</span>
+      <p class="msg-text">The distance is hard, Francine. Some nights I wish I could just reach through the screen and be right there beside you. But even from far away, you make me feel so loved — and that is something so rare and so precious.</p>
+    </div>
+    <div class="msg-card">
+      <span class="msg-icon">💌</span>
+      <p class="msg-text">Every message from you lights up my day. Every call feels like the whole world gets a little smaller — like the miles between us just don't matter anymore. You are my favorite notification, always. 🌸</p>
+    </div>
+    <div class="msg-card">
+      <span class="msg-icon">✈️</span>
+      <p class="msg-text">One day, the distance won't exist anymore. And until that day comes, I'll keep choosing you — every morning, every night, across every timezone and every mile. You are so worth it, Francine. 💖</p>
+    </div>
+    <div class="msg-card">
+      <span class="msg-icon">🌹</span>
+      <p class="msg-text">9 months of texts, calls, late nights, and sweet moments that proved love doesn't need to be close to be real. What we have is real, Francine — and I am so incredibly grateful it's you. 💗</p>
+    </div>
+  </div>
+
+  <div class="divider">💕</div>
+
+  <!-- Question section -->
+  <div class="question-wrap" id="questionWrap">
+    <span class="question-emoji" id="qEmoji">🥺</span>
+    <p class="question-text" id="questionText">Francine, will you be mine forever — distance and all? 🌍💕</p>
+
+    <div class="buttons" id="buttons">
+      <button class="btn btn-yes" id="yesBtn" onclick="handleYes()">
+        Yes, always! 💖
+      </button>
+      <button class="btn btn-no" id="noBtn" onclick="handleNo()">
+        No 🙁
+      </button>
+    </div>
+
+    <!-- Success screen (hidden until yes is clicked) -->
+    <div class="success-screen" id="successScreen">
+      <span class="confetti-emoji">🎉</span>
+      <p class="success-title">I knew it! 💖</p>
+      <p class="success-msg">I love you so, so much, Francine. The miles between us will never change that. Thank you for choosing me every single day — across every timezone and every distance. Here's to forever, my love. 🌸✈️💖</p>
+      <span class="big-heart">💗</span>
+    </div>
+  </div>
+
+  <p class="footer-note">Made with all my heart, just for you 💕</p>
+</div>
+
+<script>
+  // --- Floating hearts background ---
+  const heartsBg = document.getElementById('heartsBg');
+  const heartChars = ['💕', '💖', '💗', '💓', '🌸', '✨', '🌷', '💝'];
+  function spawnHeart() {
+    const el = document.createElement('div');
+    el.className = 'heart-float';
+    el.textContent = heartChars[Math.floor(Math.random() * heartChars.length)];
+    el.style.left = Math.random() * 100 + '%';
+    el.style.fontSize = (1 + Math.random() * 1.2) + 'rem';
+    const dur = 6 + Math.random() * 8;
+    el.style.animationDuration = dur + 's';
+    el.style.animationDelay = Math.random() * 4 + 's';
+    heartsBg.appendChild(el);
+    setTimeout(() => el.remove(), (dur + 4) * 1000);
+  }
+  for (let i = 0; i < 18; i++) setTimeout(spawnHeart, i * 400);
+  setInterval(spawnHeart, 1200);
+
+  // --- Animate message cards in ---
+  const cards = document.querySelectorAll('.msg-card');
+  cards.forEach((card, i) => {
+    setTimeout(() => card.classList.add('visible'), 300 + i * 180);
+  });
+
+  // --- No button logic ---
+  const noMessages = [
+    "Are you sure? 🥺",
+    "Really sure? Think again! 💕",
+    "Last chance... 🌸",
+    "You don't mean that! 😢",
+    null // 5th click = no button disappears
+  ];
+
+  const yesMessages = [
+    "Yes, always! 💖",
+    "Come on, say yes! 💝",
+    "I know you want to! 🌸",
+    "Almost there... 💗",
+    "Say. Yes. Please! 💖"
+  ];
+
+  const questionMessages = [
+    "Francine, will you be mine forever — distance and all? 🌍💕",
+    "Come on Francine, you know the answer! 🥺",
+    "The WiFi brought us together for a reason... 💕",
+    "Please Francine... I came all this way (digitally)! 🌸",
+    "One last chance to say yes, my love! 💖"
+  ];
+
+  let noCount = 0;
+  let currentYesSize = 1.0;
+  const yesBtn = document.getElementById('yesBtn');
+  const noBtn = document.getElementById('noBtn');
+  const questionText = document.getElementById('questionText');
+  const qEmoji = document.getElementById('qEmoji');
+
+  const emojis = ['🥺', '😢', '🙏', '😭', '💖'];
+
+  function handleNo() {
+    if (noCount >= 4) return;
+
+    // Spawn sparkles from no button position
+    spawnSparkles(noBtn);
+
+    noCount++;
+
+    // Update question text
+    questionText.textContent = questionMessages[noCount] || questionMessages[noCount - 1];
+    qEmoji.textContent = emojis[noCount] || emojis[emojis.length - 1];
+
+    // Update yes button text
+    yesBtn.textContent = yesMessages[noCount] + ' ';
+
+    // Grow yes button
+    currentYesSize += 0.28;
+    yesBtn.style.fontSize = (1.1 * currentYesSize) + 'rem';
+    yesBtn.style.padding = (14 * currentYesSize) + 'px ' + (32 * currentYesSize) + 'px';
+    yesBtn.style.boxShadow = '0 ' + (6 * currentYesSize) + 'px ' + (20 * currentYesSize) + 'px rgba(255, 77, 125, 0.45)';
+
+    // On 5th no click, remove no button
+    if (noCount >= 4) {
+      noBtn.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+      noBtn.style.opacity = '0';
+      noBtn.style.transform = 'scale(0.5)';
+      setTimeout(() => noBtn.remove(), 500);
+    }
+
+    // Update no button text
+    if (noCount < 4 && noMessages[noCount]) {
+      noBtn.textContent = noMessages[noCount];
+    }
+  }
+
+  function handleYes() {
+    spawnSparkles(yesBtn);
+    spawnSparkles(yesBtn);
+    document.getElementById('buttons').style.display = 'none';
+    questionText.style.display = 'none';
+    qEmoji.style.display = 'none';
+    document.getElementById('successScreen').classList.add('show');
+
+    // Extra hearts burst
+    for (let i = 0; i < 10; i++) setTimeout(spawnHeart, i * 100);
+  }
+
+  function spawnSparkles(btn) {
+    const rect = btn.getBoundingClientRect();
+    const cx = rect.left + rect.width / 2;
+    const cy = rect.top + rect.height / 2;
+    const chars = ['✨', '💕', '🌸', '💖', '⭐'];
+    for (let i = 0; i < 6; i++) {
+      const el = document.createElement('div');
+      el.className = 'sparkle';
+      el.textContent = chars[Math.floor(Math.random() * chars.length)];
+      el.style.left = cx + 'px';
+      el.style.top = cy + 'px';
+      const angle = (i / 6) * 2 * Math.PI;
+      const dist = 60 + Math.random() * 60;
+      el.style.setProperty('--tx', Math.cos(angle) * dist + 'px');
+      el.style.setProperty('--ty', Math.sin(angle) * dist + 'px');
+      el.style.animationDelay = (Math.random() * 0.15) + 's';
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 1200);
+    }
+  }
+</script>
+</body>
+</html>
